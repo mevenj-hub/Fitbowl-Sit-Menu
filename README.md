@@ -1,41 +1,41 @@
 # Fitbowl Sit Menu
 
-Interactive bilingual (English / Arabic) online menu demo for **Fitbowl**, built for the 2027 menu makeover.
+Bilingual (English / Arabic) interactive menu demo for **Fitbowl**, prepared for the 2027 menu makeover and hosted on GitHub Pages (`https://mevenj-hub.github.io/Fitbowl-Sit-Menu/`).
 
-Designed as a lightweight, mobile-first single-page application (`index.html`) that replaces static multi-page PDF menus with clickable recipe cards, live meal-plan macro switching, and full RTL/LTR language support.
+It replaces multi-page PDF menu handouts with a single-file mobile-first app (`index.html`) featuring instant **EN / عربي** RTL/LTR switching, live search, category filtering, and clickable recipe detail modals with a 5-plan macro switcher.
 
-## Features
+## What’s Included
 
-- **Bilingual EN / عربي Toggle:** Switches dish names, categories, ingredients, UI labels, and layout direction (`LTR` / `RTL`) instantaneously.
-- **5-Plan Macro Switcher:** View verified calories, protein, carbs, and fat across all five Fitbowl meal plans:
-  - Standard
-  - High Protein
-  - Low Carb
-  - High Prot - Low Carb
-  - High Carb
-- **6 Organized Categories (44 Items):**
+- **44 Menu Items Across 6 Categories:**
   - Salads (8)
-  - Sandwiches (12)
-  - Chicken (13)
-  - Meat (4)
+  - Sandwiches (12, including Fillet Steak Sandwich)
+  - Chicken (13, including Chicken Curry)
+  - Meat (4, with distinct rows for German Meatballs and Beef Shawarma Bowl)
   - Fish (3)
   - Pasta (4)
-- **Live Search & Filtering:** Quickly filter dishes by English/Arabic name or ingredient.
-- **Clickable Recipe Detail Modal:** Tap any dish card to inspect its complete bilingual ingredient list and compare macros across all 5 plans side by side.
-- **Brand Palette:** Styled with Fitbowl's Pantone palette:
-  - Botanical Garden (`#12403C`) — Primary / Header
-  - Sea Spray (`#727E6F`) — Accent / Active states
+- **5-Plan Nutrition Switcher:** Standard, High Protein, Low Carb, High Prot - Low Carb, and High Carb (calories, protein, carbs, and fat sourced from the `fitbowl sit menu` operational sheet).
+- **Bilingual UI & Ingredients:** Toggles titles, category counts, ingredient chips, labels, and `LTR` / `RTL` layout (`Plus Jakarta Sans` + `Cairo`).
+- **Fitbowl Brand Palette:**
+  - Botanical Garden (`#12403C`) — Header & primary badges
+  - Sea Spray (`#727E6F`) — Active category state
   - Pelican (`#C1BCAC`) — Borders & dividers
-  - White Alyssum (`#EFEBE7`) — Surface background
-
-## Live Demo (GitHub Pages)
-
-Once GitHub Pages is enabled, the live menu is served at:
-`https://<your-username>.github.io/Fitbowl-Sit-Menu/`
+  - White Alyssum (`#EFEBE7`) — Surface canvas
 
 ## Repository Structure
 
 ```text
 Fitbowl-Sit-Menu/
-├── index.html   # Single-file interactive menu app with embedded MENU_DATA
-└── README.md    # Project documentation
+├── index.html   # Single-file menu app with embedded MENU_DATA
+└── README.md    # Repository documentation
+```
+
+## GitHub Pages Setup
+
+1. Place `index.html` and `README.md` at the root of the `main` branch in `mevenj-hub/Fitbowl-Sit-Menu`.
+2. In **Settings → Pages**, set **Source** to **Deploy from a branch**, select `main` and `/ (root)`, and save.
+3. Wait for the `pages-build-deployment` workflow in **Actions** to finish, then hard-refresh `https://mevenj-hub.github.io/Fitbowl-Sit-Menu/` (`Ctrl + Shift + R` / `Cmd + Shift + R`).
+
+## Updating Content & Images
+
+- **Menu data & macros:** Edit the `MENU_DATA` array inside `index.html` and commit to `main`.
+- **Dish photos (pending):** Batch-upload normalized images to `images/` (e.g., `images/<slug>.webp`), add an image field per dish in `MENU_DATA`, and render it inside the card and modal templates with a fallback so missing photos never break the layout.
