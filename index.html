@@ -199,6 +199,17 @@
 
     .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--fb-primary); }
 
+    .dish-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--fb-border);
+      background: var(--fb-surface);
+      margin-bottom: 10px;
+      display: block;
+    }
+
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 
     .cat-tag {
@@ -276,6 +287,16 @@
     }
 
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+
+    .modal-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--fb-border);
+      margin-bottom: 14px;
+      display: none;
+    }
 
     .close-btn {
       background: var(--fb-surface);
@@ -372,6 +393,7 @@
         </div>
         <button class="close-btn" id="closeModal" aria-label="Close">&times;</button>
       </div>
+      <img id="modalImg" class="modal-img" alt="" />
       <div class="modal-plans" id="modalPlans"></div>
       <div class="modal-macros">
         <div><div class="macro-val" id="mKcal">—</div><div class="macro-lbl" id="lblKcal">Calories</div></div>
@@ -462,6 +484,10 @@
     const elLangBtn = document.getElementById("langToggle");
     const elBackdrop = document.getElementById("modalBackdrop");
 
+    function dishImgUrl(item) {
+      return `./${encodeURIComponent(item.en)}.jpg`;
+    }
+
     function applyLanguage() {
       const isAr = state.lang === "ar";
       document.documentElement.lang = isAr ? "ar" : "en";
@@ -529,6 +555,7 @@
         return `
           <article class="card" onclick="openModal(${item.id})">
             <div>
+              <img class="dish-img" src="${dishImgUrl(item)}" alt="${title}" loading="lazy" onerror="this.style.display='none'" />
               <div class="card-top">
                 <span class="cat-tag">${catObj ? catObj[state.lang] : item.category}</span>
                 <span class="kcal-badge">${m.kcal} ${state.lang === "ar" ? "سعرة" : "kcal"}</span>
@@ -553,9 +580,17 @@
       if (!item) return;
       state.activeItemId = id;
       const catObj = CATEGORIES.find(c => c.id === item.category);
+      const title = state.lang === "ar" ? item.ar : item.en;
       document.getElementById("modalCat").textContent = catObj ? catObj[state.lang] : item.category;
-      document.getElementById("modalTitle").textContent = state.lang === "ar" ? item.ar : item.en;
+      document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalSub").textContent = state.lang === "ar" ? item.en : item.ar;
+
+      const modalImg = document.getElementById("modalImg");
+      modalImg.src = dishImgUrl(item);
+      modalImg.alt = title;
+      modalImg.style.display = "block";
+      modalImg.onerror = () => { modalImg.style.display = "none"; };
+
       document.getElementById("modalPlans").innerHTML = Object.keys(PLAN_LABELS).map(key => {
         const active = state.plan === key ? "active" : "";
         return `<button class="plan-pill ${active}" data-plan="${key}" onclick="selectModalPlan('${key}')">${PLAN_LABELS[key][state.lang]}</button>`;
